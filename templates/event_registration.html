@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="mb-3 text-center">Event Enrolment Form</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">University Seat Number (USN)</label>
+                    <input type="text" name="usn" class="form-control" placeholder="1KG21CS001" required>
+                    <div class="form-text">Must match details added by teacher.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label d-block">Select Event (1 Student = 1 Event)</label>
+                    {% for event in events %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="event" value="{{ event.name }}" id="event_{{ event.id }}" required>
+                            <label class="form-check-label" for="event_{{ event.id }}">
+                                <strong>{{ event.name }}</strong> ({{ event.date }})
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

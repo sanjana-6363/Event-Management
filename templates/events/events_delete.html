@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger p-4 text-center">
+            <h3 class="text-danger mb-3">Confirm Deletion</h3>
+            <p>Are you sure you want to delete the event <strong>"{{ event.name }}"</strong>?</p>
+            <p class="text-muted small">This action cannot be undone.</p>
+            <form method="POST">
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <button type="submit" class="btn btn-danger">Yes, Delete Event</button>
+                    <a href="{{ url_for('read_event') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

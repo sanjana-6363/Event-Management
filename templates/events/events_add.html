@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3>Add New Event</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Event Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Time</label>
+                        <input type="time" name="time" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Coordinator</label>
+                    <input type="text" name="cordinator" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Venue</label>
+                    <input type="text" name="venue" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Rules</label>
+                    <textarea name="rules" class="form-control" rows="2" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Save Event</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

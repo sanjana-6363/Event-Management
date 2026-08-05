@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Teacher Directory</h2>
+    {% if session.get('teacher_id') %}
+        <a href="{{ url_for('add_teachers') }}" class="btn btn-success"><i class="fa-solid fa-plus me-1"></i>Add Teacher</a>
+    {% endif %}
+</div>
+
+<table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Coordinating Event</th>
+            {% if session.get('teacher_id') %}<th>Actions</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for teacher in teachers %}
+        <tr>
+            <td><strong>{{ teacher.name }}</strong></td>
+            <td>{{ teacher.email }}</td>
+            <td>{{ teacher.ph }}</td>
+            <td><span class="badge bg-info text-dark">{{ teacher.event if teacher.event else 'Unassigned' }}</span></td>
+            {% if session.get('teacher_id') %}
+            <td>
+                <a href="{{ url_for('edit_teachers', id=teacher.id) }}" class="btn btn-sm btn-warning"><i class="fa-solid fa-pen"></i></a>
+                <a href="{{ url_for('delete_teachers', id=teacher.id) }}" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

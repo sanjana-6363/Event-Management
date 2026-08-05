@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row align-items-center my-5">
+    <div class="col-md-6">
+        <h1 class="display-4 fw-bold text-primary mb-3">Campus Event Management System</h1>
+        <p class="lead text-muted">A unified platform for students to register for academic & cultural events, and teachers to coordinate seamlessly.</p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('event_registration') }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-pen-to-square me-2"></i>Register for Event</a>
+            <a href="{{ url_for('read_event') }}" class="btn btn-outline-secondary btn-lg">Browse Events</a>
+        </div>
+    </div>
+    <div class="col-md-6 text-center">
+        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80" alt="Event" class="img-fluid rounded-4 shadow">
+    </div>
+</div>
+{% endblock %}

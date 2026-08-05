@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3>Edit Student Record</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Student Name</label>
+                    <input type="text" name="student_name" class="form-control" value="{{ student.student_name }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">USN</label>
+                    <input type="text" name="usn" class="form-control" value="{{ student.usn }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ student.email }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" name="ph" class="form-control" value="{{ student.ph }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block">Select Event (Radio Button - 1 Student = 1 Event)</label>
+                    {% for event in events %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="event" value="{{ event.name }}" id="edit_st_event_{{ event.id }}" {% if student.event == event.name %}checked{% endif %}>
+                            <label class="form-check-label" for="edit_st_event_{{ event.id }}">{{ event.name }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-warning">Update Student</button>
+                    <a href="{{ url_for('read_students') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
